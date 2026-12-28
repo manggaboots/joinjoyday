@@ -65,6 +65,79 @@
       font-size: 13px;
       line-height: 1.5;
     }
+    .gallery-section {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .gallery-section h2 {
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+    .gallery-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .gallery-item {
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .gallery-item:hover { transform: scale(1.02); }
+    .gallery-item img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+    .gallery-item span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      padding: 6px 4px;
+      color: var(--text);
+    }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 10px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.5);
+    }
+    .lightbox-close {
+      margin-top: 12px;
+      background: #fff;
+      color: #111;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .tabs {
       display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px;
     }
@@ -191,8 +264,47 @@
 
   <main class="container">
     <div class="info-box">
-      <strong>Cara Order Cepat:</strong> Pilih jumlah dus di bawah ini (bisa dicampur varian Rp 2.000, Rp 3.000, hingga Cone/Cup), lalu tekan tombol <strong>Kirim Order ke WA</strong>. Estimasi modal minimal pembukaan outlet baru adalah <strong>Rp 1.050.000</strong>.
+      <strong>Cara Order Cepat:</strong> Lihat brosur foto atau langsung pilih jumlah dus di bawah ini (bisa dicampur varian Rp 2.000, Rp 3.000, hingga Cone/Cup), lalu tekan tombol <strong>Kirim Order ke WA</strong>. Estimasi modal minimal pembukaan outlet baru adalah <strong>Rp 1.050.000</strong>.
     </div>
+
+    <section class="gallery-section">
+      <h2>📸 Brosur & Katalog Produk</h2>
+      <p class="gallery-note">Klik gambar untuk memperbesar.</p>
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="bukaFoto('katalog-pbk.jpeg')">
+          <img src="katalog-pbk.jpeg" alt="Katalog PBK 2026" />
+          <span>Katalog PBK 2026</span>
+        </div>
+        <div class="gallery-item" onclick="bukaFoto('heroes.jpeg')">
+          <img src="heroes.jpeg" alt="Heroes Produk" />
+          <span>Heroes Produk</span>
+        </div>
+        <div class="gallery-item" onclick="bukaFoto('varian-2000.jpeg')">
+          <img src="varian-2000.jpeg" alt="Varian Rp 2.000" />
+          <span>Varian Rp 2.000</span>
+        </div>
+        <div class="gallery-item" onclick="bukaFoto('varian-3500-4000.jpeg')">
+          <img src="varian-3500-4000.jpeg" alt="Varian Rp 3.500 - 4.000" />
+          <span>Varian 3.500 - 4.000</span>
+        </div>
+        <div class="gallery-item" onclick="bukaFoto('varian-5000.jpeg')">
+          <img src="varian-5000.jpeg" alt="Varian Rp 5.000" />
+          <span>Varian Rp 5.000</span>
+        </div>
+        <div class="gallery-item" onclick="bukaFoto('varian-6000.jpeg')">
+          <img src="varian-6000.jpeg" alt="Varian Rp 6.000" />
+          <span>Varian Rp 6.000</span>
+        </div>
+        <div class="gallery-item" onclick="bukaFoto('varian-15000.jpeg')">
+          <img src="varian-15000.jpeg" alt="Varian Rp 15.000" />
+          <span>Varian Rp 15.000</span>
+        </div>
+        <div class="gallery-item" onclick="bukaFoto('freezer.jpeg')">
+          <img src="freezer.jpeg" alt="Freezer Joyday" />
+          <span>Freezer Joyday</span>
+        </div>
+      </div>
+    </section>
 
     <div class="tabs" id="tabs"></div>
     <div class="grid" id="catalog"></div>
@@ -232,6 +344,11 @@
     </footer>
   </main>
 
+  <div class="lightbox" id="lightbox" onclick="tutupFoto()">
+    <img id="lightboxImg" src="" alt="Preview Katalog" />
+    <button class="lightbox-close" onclick="tutupFoto()">Tutup</button>
+  </div>
+
   <div class="sticky-bar">
     <div class="summary">
       <strong id="totalHarga">Rp 0</strong>
@@ -247,6 +364,15 @@
 
     document.getElementById("areaText").textContent = AREA;
     document.getElementById("areaFooter").textContent = AREA;
+
+    function bukaFoto(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function tutupFoto() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
 
     const products = [
       // HEROES & PREMICE
