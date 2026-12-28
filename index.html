@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog & Kemitraan Outlet Es Krim Joyday 2026 - Ciledug Bekasi</title>
+  <style>
+    :root {
+      --primary: #0055a5;
+      --primary-dark: #003d7a;
+      --accent: #ffcc00;
+      --wa: #25d366;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 100px; }
+    .hero {
+      background: linear-gradient(135deg, var(--primary), #0077cc);
+      color: #fff;
+      padding: 28px 16px 36px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #111;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: 26px; line-height: 1.25; margin-bottom: 8px; }
+    .hero p { font-size: 14px; opacity: 0.92; max-width: 560px; margin: 0 auto 18px; }
+    .benefits {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 18px;
+    }
+    .benefits span {
+      background: rgba(255,255,255,0.16);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn-wa-top {
+      display: inline-block;
+      background: var(--wa);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(37,211,102,0.35);
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 16px; }
+    .info-box {
+      background: #fff9db;
+      border: 1px solid #ffe066;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px;
+    }
+    .tab-btn {
+      white-space: nowrap;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid #eef2f7;
+    }
+    .cat-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: #e8f2fc;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .card h3 { font-size: 14px; margin-bottom: 6px; color: #111827; }
+    .price-row { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .price-dus { font-size: 16px; font-weight: 800; color: var(--primary-dark); margin: 6px 0 10px; }
+    .qty-control {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #f3f4f6; border-radius: 8px; padding: 4px;
+    }
+    .qty-control button {
+      width: 28px; height: 28px; border: none; border-radius: 6px;
+      background: #fff; font-weight: 800; font-size: 16px; cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .qty-control span { font-size: 13px; font-weight: 700; }
+    .syarat-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 22px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-left: 4px solid var(--primary);
+    }
+    .syarat-box h2 { font-size: 18px; margin-bottom: 10px; color: var(--primary-dark); }
+    .syarat-box p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .syarat-list { list-style: none; display: grid; gap: 8px; }
+    .syarat-list li {
+      font-size: 13px;
+      background: #f8fafc;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #fff;
+      border-top: 2px solid var(--primary);
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+      z-index: 99;
+    }
+    .summary { font-size: 13px; }
+    .summary strong { font-size: 16px; color: var(--primary-dark); display: block; }
+    .min-note { font-size: 11px; color: #b45309; font-weight: 600; }
+    .min-note.ok { color: #15803d; }
+    .btn-order {
+      background: var(--wa); color: #fff; border: none; border-radius: 10px;
+      padding: 12px 18px; font-size: 14px; font-weight: 700; cursor: pointer;
+      white-space: nowrap;
+    }
+    .form-section {
+      background: #fff; border-radius: 12px; padding: 18px; margin-top: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .form-section h2 { font-size: 18px; margin-bottom: 12px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+    .field input, .field textarea {
+      width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;
+    }
+    footer { text-align: center; font-size: 11px; color: var(--muted); margin-top: 20px; padding: 0 16px; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="badge">KATALOG PBK 2026 • OUTLET BARU</div>
+    <h1>Peluang Buka Outlet Es Krim Joyday</h1>
+    <p>Info kemitraan & order perdana area <strong id="areaText">Ciledug, Bekasi & Sekitarnya</strong>. Harga grosir per dus, varian lengkap dari Rp 2.000 sampai Premium, margin menarik untuk warung, toko kelontong, dan kantin.</p>
+    <div class="benefits">
+      <span>✅ Min. Order Rp 1.050.000</span>
+      <span>✅ Bisa Mix Varian Laris</span>
+      <span>✅ Produk Halal & Terlaris</span>
+    </div>
+    <a class="btn-wa-top" href="#form-daftar">Daftar / Order via WhatsApp</a>
+  </header>
+
+  <main class="container">
+    <div class="info-box">
+      <strong>Cara Order Cepat:</strong> Pilih jumlah dus di bawah ini (bisa dicampur varian Rp 2.000, Rp 3.000, hingga Cone/Cup), lalu tekan tombol <strong>Kirim Order ke WA</strong>. Estimasi modal minimal pembukaan outlet baru adalah <strong>Rp 1.050.000</strong>.
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="catalog"></div>
+
+    <section class="syarat-box">
+      <h2>Standar Pengajuan NOO (New Outlet Order)</h2>
+      <p>Siapkan kelengkapan berikut untuk proses pendaftaran & verifikasi outlet baru (foto & video akan didokumentasikan saat survei/kunjungan atau dikirim via WhatsApp):</p>
+      <ul class="syarat-list">
+        <li><span>1️⃣</span> <strong>Foto toko tampak depan</strong> terlihat nama/spanduk</li>
+        <li><span>2️⃣</span> <strong>Foto jualan toko</strong> (depan, kiri, kanan)</li>
+        <li><span>3️⃣</span> <strong>Foto akses/aksen jalan</strong> (depan, kiri, kanan)</li>
+        <li><span>4️⃣</span> <strong>Foto penempatan letak freezer</strong></li>
+        <li><span>5️⃣</span> <strong>Foto KTP</strong> pemilik/penanggung jawab</li>
+        <li><span>6️⃣</span> <strong>Foto selfie dengan PIC</strong> (di lokasi toko)</li>
+        <li><span>7️⃣</span> <strong>Video</strong> singkat kondisi toko & lokasi</li>
+      </ul>
+    </section>
+
+    <section class="form-section" id="form-daftar">
+      <h2>Formulir Pendaftaran Outlet Baru</h2>
+      <div class="field">
+        <label>Nama Pemilik / Toko</label>
+        <input type="text" id="namaToko" placeholder="Contoh: Warung Berkah - Pak Budi" />
+      </div>
+      <div class="field">
+        <label>Alamat Lengkap / Patokan Area</label>
+        <textarea id="alamatToko" rows="2" placeholder="Jalan, RT/RW, Kecamatan, patokan sekolah/minimarket"></textarea>
+      </div>
+      <div class="field">
+        <label>Sudah Punya Freezer Es Krim?</label>
+        <input type="text" id="statusFreezer" placeholder="Sudah punya / Belum punya (butuh info pengajuan)" />
+      </div>
+    </section>
+
+    <footer>
+      Halaman informasi & katalog oleh Sales/Store Hunter Area <span id="areaFooter">Ciledug, Bekasi & Sekitarnya</span> (WA: 0881-1978-996). Bukan situs resmi pusat PT Joyday. Harga & ketersediaan mengikuti Katalog PBK 2026.
+    </footer>
+  </main>
+
+  <div class="sticky-bar">
+    <div class="summary">
+      <strong id="totalHarga">Rp 0</strong>
+      <span class="min-note" id="minNote">Kurang Rp 1.050.000 untuk min. order</span>
+    </div>
+    <button class="btn-order" onclick="kirimWA()">Kirim Order ke WA</button>
+  </div>
+
+  <script>
+    const NO_WA = "628811978996";
+    const AREA = "Ciledug, Bekasi & Sekitarnya";
+    const MIN_ORDER = 1050000;
+
+    document.getElementById("areaText").textContent = AREA;
+    document.getElementById("areaFooter").textContent = AREA;
+
+    const products = [
+      // HEROES & PREMICE
+      { id: 1, name: "Mulberry Red Velvet", cat: "Heroes & Premice", retail: 8000, box: 124500, pcs: 20 },
+      { id: 2, name: "Crunchy Vanilla Cookies", cat: "Heroes & Premice", retail: 6000, box: 100000, pcs: 20 },
+      { id: 3, name: "Crunchy Choco Lava", cat: "Heroes & Premice", retail: 6000, box: 100000, pcs: 20 },
+      { id: 4, name: "Crunchy Cookies Cream", cat: "Heroes & Premice", retail: 6000, box: 100000, pcs: 20 },
+      { id: 5, name: "Crunchy Chocolate Blueberry", cat: "Heroes & Premice", retail: 5000, box: 136000, pcs: 32 },
+      { id: 6, name: "Crunchy Chocolate Malt", cat: "Heroes & Premice", retail: 5000, box: 136000, pcs: 32 },
+      { id: 7, name: "Premice Matcha", cat: "Heroes & Premice", retail: 15000, box: 140500, pcs: 12 },
+      { id: 8, name: "Premice Almond Caramel", cat: "Heroes & Premice", retail: 15000, box: 136000, pcs: 12 },
+
+      // 3000
+      { id: 9, name: "Happy Duck", cat: "Rp 3.000", retail: 3000, box: 100000, pcs: 40 },
+      { id: 10, name: "Cotton Candy", cat: "Rp 3.000", retail: 3000, box: 98500, pcs: 40 },
+      { id: 11, name: "Taro Ketan Hitam", cat: "Rp 3.000", retail: 3000, box: 99000, pcs: 40 },
+      { id: 12, name: "Choc-O-Malt", cat: "Rp 3.000", retail: 3000, box: 99000, pcs: 40 },
+      { id: 13, name: "Mochi Strawberry", cat: "Rp 3.000", retail: 3000, box: 101000, pcs: 40 },
+      { id: 14, name: "Mochi Chocolate", cat: "Rp 3.000", retail: 3000, box: 101000, pcs: 40 },
+      { id: 15, name: "Cool Blueberry", cat: "Rp 3.000", retail: 3000, box: 109000, pcs: 40 },
+      { id: 16, name: "Lalava", cat: "Rp 3.000", retail: 3000, box: 98500, pcs: 40 },
+      { id: 17, name: "Choco Crunch", cat: "Rp 3.000", retail: 3000, box: 100000, pcs: 40 },
+      { id: 18, name: "Sweet Corn", cat: "Rp 3.000", retail: 3000, box: 101000, pcs: 40 },
+
+      // 2000
+      { id: 19, name: "Frutti Duo", cat: "Rp 2.000", retail: 2000, box: 82000, pcs: 50 },
+      { id: 20, name: "Fruits Galaxy", cat: "Rp 2.000", retail: 2000, box: 82000, pcs: 50 },
+      { id: 21, name: "Cool Pineapple Guava", cat: "Rp 2.000", retail: 2000, box: 82000, pcs: 50 },
+      { id: 22, name: "Cool Watermelon Apple", cat: "Rp 2.000", retail: 2000, box: 81000, pcs: 50 },
+      { id: 23, name: "KoKoMi", cat: "Rp 2.000", retail: 2000, box: 101000, pcs: 60 },
+      { id: 24, name: "Choco Berry", cat: "Rp 2.000", retail: 2000, box: 84500, pcs: 50 },
+      { id: 25, name: "Es Susu", cat: "Rp 2.000", retail: 2000, box: 84000, pcs: 50 },
+
+      // 3500-4000 & SANDWICH
+      { id: 26, name: "Matcha Chocolate Sandwich", cat: "Sandwich & Lainnya", retail: 6000, box: 97000, pcs: 20 },
+      { id: 27, name: "Vanilla Berry Sandwich", cat: "Sandwich & Lainnya", retail: 5000, box: 98500, pcs: 24 },
+      { id: 28, name: "Tiramisu Sandwich", cat: "Sandwich & Lainnya", retail: 5000, box: 98500, pcs: 24 },
+      { id: 29, name: "Frutti Frizz", cat: "Sandwich & Lainnya", retail: 4000, box: 99500, pcs: 30 },
+      { id: 30, name: "Coffee Latte", cat: "Sandwich & Lainnya", retail: 4000, box: 100000, pcs: 30 },
+      { id: 31, name: "Blueberry Crush", cat: "Sandwich & Lainnya", retail: 4000, box: 100000, pcs: 30 },
+      { id: 32, name: "Choco Corn", cat: "Sandwich & Lainnya", retail: 3500, box: 88000, pcs: 30 },
+      { id: 33, name: "Jasmine Lychee Tea", cat: "Sandwich & Lainnya", retail: 5000, box: 122000, pcs: 30 },
+
+      // CUP
+      { id: 34, name: "Vanilla Milkshake Cup", cat: "Cup & Cone", retail: 5000, box: 93500, pcs: 24 },
+      { id: 35, name: "Strawberry Milkshake Cup", cat: "Cup & Cone", retail: 5000, box: 93500, pcs: 24 },
+      { id: 36, name: "Double Scoop Mango & Coconut", cat: "Cup & Cone", retail: 5000, box: 99000, pcs: 24 },
+      { id: 37, name: "Double Scoop Strawberry & Vanilla", cat: "Cup & Cone", retail: 5000, box: 99000, pcs: 24 },
+      { id: 38, name: "Double Scoop Chocolate & Vanilla", cat: "Cup & Cone", retail: 5000, box: 99000, pcs: 24 },
+      { id: 39, name: "Grande Scoop Chocolate & Vanilla", cat: "Cup & Cone", retail: 15000, box: 148000, pcs: 12 },
+      { id: 40, name: "Neapolitan Cup 160ml", cat: "Cup & Cone", retail: 8000, box: 134000, pcs: 20 },
+
+      // CONE
+      { id: 41, name: "Joycone", cat: "Cup & Cone", retail: 9000, box: 118000, pcs: 16 },
+      { id: 42, name: "Crunchy Chocolate Vanilla Cone", cat: "Cup & Cone", retail: 7000, box: 87000, pcs: 16 },
+      { id: 43, name: "Crunchy Double Delight Cone", cat: "Cup & Cone", retail: 5000, box: 84000, pcs: 20 },
+      { id: 44, name: "Crunchy Sweet Strawberry Cone", cat: "Cup & Cone", retail: 5000, box: 84500, pcs: 20 },
+      { id: 45, name: "Crunchy Double Chocolate Cone", cat: "Cup & Cone", retail: 5000, box: 84500, pcs: 20 },
+
+      // 8 LITER
+      { id: 46, name: "Vanilla 8 Liter", cat: "8 Liter", retail: 140000, box: 140000, pcs: 1 },
+      { id: 47, name: "Strawberry 8 Liter", cat: "8 Liter", retail: 140000, box: 140000, pcs: 1 },
+      { id: 48, name: "Chocolate 8 Liter", cat: "8 Liter", retail: 140000, box: 140000, pcs: 1 },
+      { id: 49, name: "Neapolitan 8 Liter", cat: "8 Liter", retail: 140000, box: 140000, pcs: 1 }
+    ];
+
+    const categories = ["Semua", ...new Set(products.map(p => p.cat))];
+    let activeCat = "Semua";
+    const cart = {};
+
+    const formatRp = (num) => "Rp " + num.toLocaleString("id-ID");
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn" + (activeCat === cat ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => { activeCat = cat; renderTabs(); renderCatalog(); };
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalog");
+      grid.innerHTML = "";
+      const list = activeCat === "Semua" ? products : products.filter(p => p.cat === activeCat);
+      list.forEach(p => {
+        const qty = cart[p.id] || 0;
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div>
+            <span class="cat-tag">${p.cat}</span>
+            <h3>${p.name}</h3>
+            <div class="price-row">Harga Jual Eceran: <strong>${formatRp(p.retail)}</strong></div>
+            <div class="price-row">Isi per Dus: ${p.pcs} pcs</div>
+            <div class="price-dus">${formatRp(p.box)} <span style="font-size:11px;font-weight:500;color:#6b7280">/ dus</span></div>
+          </div>
+          <div class="qty-control">
+            <button onclick="ubahQty(${p.id}, -1)">-</button>
+            <span>${qty} dus</span>
+            <button onclick="ubahQty(${p.id}, 1)">+</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function ubahQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      updateSummary();
+      renderCatalog();
+    }
+
+    function updateSummary() {
+      let total = 0;
+      for (const [id, qty] of Object.entries(cart)) {
+        const p = products.find(x => x.id == id);
+        if (p) total += p.box * qty;
+      }
+      document.getElementById("totalHarga").textContent = formatRp(total);
+      const note = document.getElementById("minNote");
+      if (total >= MIN_ORDER) {
+        note.textContent = "✅ Sudah memenuhi min. order!";
+        note.className = "min-note ok";
+      } else {
+        note.textContent = `Kurang ${formatRp(MIN_ORDER - total)} untuk min. order`;
+        note.className = "min-note";
+      }
+    }
+
+    function kirimWA() {
+      const nama = document.getElementById("namaToko").value.trim() || "-";
+      const alamat = document.getElementById("alamatToko").value.trim() || "-";
+      const freezer = document.getElementById("statusFreezer").value.trim() || "-";
+
+      let pesan = `Halo, saya tertarik daftar outlet baru Es Krim Joyday (Area ${AREA}).\n\n`;
+      pesan += `*Nama/Toko:* ${nama}\n*Alamat:* ${alamat}\n*Status Freezer:* ${freezer}\n\n`;
+
+      const items = Object.entries(cart);
+      if (items.length > 0) {
+        let total = 0;
+        pesan += `*Rincian Estimasi Order:*\n`;
+        items.forEach(([id, qty]) => {
+          const p = products.find(x => x.id == id);
+          if (p) {
+            const sub = p.box * qty;
+            total += sub;
+            pesan += `- ${p.name}: ${qty} dus (${formatRp(sub)})\n`;
+          }
+        });
+        pesan += `\n*Total Estimasi:* ${formatRp(total)}`;
+      } else {
+        pesan += `Saya mau tanya info paket pembukaan outlet & ketersediaan varian.`;
+      }
+
+      const url = `https://wa.me/${NO_WA}?text=${encodeURIComponent(pesan)}`;
+      window.open(url, "_blank");
+    }
+
+    renderTabs();
+    renderCatalog();
+    updateSummary();
+  </script>
+</body>
+</html>
